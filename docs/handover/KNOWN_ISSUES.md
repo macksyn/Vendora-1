@@ -3,6 +3,8 @@
 **Resolved in the Stage-6 release (0.3.0):** KI-01 (test expectation fixed), KI-02 (smoke8 finished, smoke9 written, both in `npm test`), KI-03 (Stage-6 code now covered by smoke8/9 with fakes), KI-04 (README/.env.example/PILOT updated, version 0.3.0), KI-05 (the Stage-6 ZIP is the release), KI-06 (order-taking tested with `aiTakeOrders:true`). The original entries below are kept for history.
 
 **New since then (found in the final pass):**
+- **KI-21** Render build failure (TS2322 in message.ts) root cause unconfirmed, see CURRENT_PROJECT_STATUS.md. If it recurs after the user deploys 0.3.0 with `npm ci && npm run build`, ask for the full log including the install step.
+- **KI-22** Baileys 7.2.0 is unverified on real WhatsApp (pairing code, session restore from the database, receiving group/DM messages, sending photos without a thumbnail library).
 - **KI-17** A broadcast job that was `sending` when the process crashed stays `sending` forever (never re-sent, by design, but also never marked failed, so that broadcast never reports completion). Found by reading, not tested. Fix idea: mark stale `sending` jobs `failed` on tick, like posting recovery.
 - **KI-18** Owner-only text still derives names from the raw first caption line (queue screen names, `notifyOwner` posting notices, publisher), so it can show the vendor's price. Harmless for the owner; customer-facing text and orders use `captionTitle`.
 - **KI-19** The evening summary marks the day at the first check after `summaryHour`; if nothing has happened yet at that moment and something happens later, there is no summary that day (open orders keep it alive).

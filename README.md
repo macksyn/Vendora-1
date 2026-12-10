@@ -13,7 +13,7 @@ without the economy/games and without single-tenant globals.
 
 ## Run
     cp .env.example .env              # set ONE database URL (or leave blank for JSON files) and ADMIN_NUMBER (your own number, country code first)
-    npm install --legacy-peer-deps    # add --omit=optional to skip DB drivers you don't use
+    npm ci                            # exact versions from package-lock.json (use npm install only when changing dependencies); add --omit=optional to skip DB drivers you don't use
     npm run build
     npm start                         # creates your admin account from ADMIN_NUMBER on first boot and prints its pairing code
 Link it (WhatsApp > Linked devices > Link with phone number). From then on, in your own chat:

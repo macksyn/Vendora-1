@@ -17,6 +17,11 @@ Audit confirmed the docs matched the code (suites 10/18/16/17/15/7/5 passed; smo
   4. The manual-order and add-subscriber prompts accepted local numbers (0803…), creating a JID WhatsApp can't deliver to; they now require the country code.
   5. Orders created in the same millisecond listed in arbitrary order; the order number now breaks ties.
 
+## Baileys 7.2.0 migration + Render build failure (2026-12-09)
+- User reported Render failing: `src/core/message.ts(101,5): TS2322 'string | number | symbol' not assignable to 'string'` (build of commit 62adcf0, package 0.2.0, Render chose Node 26.15 because `engines` was open-ended; build command was just `npm run build`).
+- Could NOT reproduce with Baileys rc14, 7.1.1 or 7.2.0 (all compile with the original line). Root cause unconfirmed; most likely a stale cached `node_modules` or a different resolved dependency tree on Render (no install step in the build command). Mitigations shipped: `String(getContentType(...))` so the typing can't matter; Baileys pinned exactly to **7.2.0** (migrated, lockfile regenerated); `engines` `>=20.19.0 <25` + `.node-version` = 22; DEPLOY.md has a Render section (`npm ci && npm run build`, clear build cache once).
+- 7.2.0 checks: build clean; 119 checks green; real library constructs a socket with our options; every Baileys export we import exists; no native modules added (only a Node>=20 preinstall check). `sharp`/`jimp` are still not installed, so photo thumbnails are skipped (same as before; sending still works). **Real WhatsApp behaviour of 7.2.0 (pairing, LID handling, receiving) is unverified.**
+
 ## Exact next steps
 1. User decision (KI-07): keep stepped price bands, or add a monotonic "marginal" mode? Tell the client about the edge quirk.
 2. Run the Day-4 pilot checklist (`docs/PILOT.md`) on a real phone; send back logs/screens. Pilot results decide the order of Stages 7–9 (proposals only, see DEVELOPMENT_ROADMAP.md).
